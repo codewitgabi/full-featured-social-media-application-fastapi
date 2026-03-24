@@ -211,7 +211,7 @@ class PostService:
         new_post_response["post"] = original_post_response
 
         # repost notification
-        notification = Notification(user_id=original_post.user_id,essage=f"{user.username} shared your post")
+        notification = Notification(user_id=original_post.user_id,message=f"{user.username} shared your post")
         db.add(notification)
         db.commit()
 

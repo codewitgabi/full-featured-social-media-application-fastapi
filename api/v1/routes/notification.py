@@ -30,3 +30,18 @@ async def user_notifications(
         message="Notifications returned successfully",
         data=notifications,
     )
+
+
+@notifications.patch("/{notification_id}")
+async def mark_notification_as_read(
+    notification_id: str,
+    db: Session = Depends(get_db),
+    user: User = Depends(user_service.get_current_user),
+):
+    notification = notification_service.mark_notification_as_read(
+        db=db, notification_id=notification_id, user=user
+    )
+
+    return success_response(
+        status_code=200, message="Notification marked as read", data=notification
+    )

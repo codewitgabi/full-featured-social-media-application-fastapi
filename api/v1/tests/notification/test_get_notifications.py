@@ -36,3 +36,21 @@ def test_get_notifications(
             "status": "unread",
         },
     ]
+
+
+def test_mark_notification_as_read(
+    mock_db_session: Session, current_user, access_token, mock_mark_notification_as_read
+):
+
+    response = client.patch(
+        f"{endpoint}/hhh", headers={"Authorization": f"Bearer {access_token}"}
+    )
+    assert response.status_code == 200
+    assert response.json()["data"]["status"] == "read"
+
+
+def test_mark_notification_as_read_unauthorized(mock_db_session: Session):
+
+    response = client.patch(f"{endpoint}/hhh")
+
+    assert response.status_code == 401

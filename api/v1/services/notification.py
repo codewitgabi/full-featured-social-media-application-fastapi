@@ -1,9 +1,10 @@
-from fastapi import BackgroundTasks
+from fastapi import BackgroundTasks, HTTPException, status
 from sqlalchemy.orm import Session
+from sqlalchemy import text
 from typing import Dict
 import asyncio
 from api.v1.models.user import User
-from api.v1.models.notification import Notification
+from api.v1.models.notification import Notification, NotificationStatus
 
 
 class NotificationService:
@@ -25,6 +26,26 @@ class NotificationService:
         )
 
         return notifications
+
+    def mark_notification_as_read(self, db: Session, notification_id: str, user: User):
+
+        notification = (
+            db.query(Notification)
+            .filter(
+                Notification.id == str(notification_id),
+                Notification.user_id == str(user.id),
+            )
+            .first()
+        )
+        if not notification:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND, detail="Notification not found"
+            )
+
+        notification.status = NotificationStatus.read
+        db.commit()
+        db.refresh(notification)
+        return notification
 
 
 notification_service = NotificationService()
