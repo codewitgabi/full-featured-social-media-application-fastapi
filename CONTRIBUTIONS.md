@@ -9,9 +9,9 @@
 #### Guidelines
 
 - Every branch must do one thing and one thing only.
-    - `FIXES AND UPDATES CANNOT NOT BE IN THE SAME BRANCH`
+    - `FIXES AND UPDATES CANNOT BE IN THE SAME BRANCH`
 - Feature names should be descriptive and unique and so should your branch names e.g `feature/create-user-account`, `feature/update-user-account`, `bugfix/fix-model-migrations`.
-- Create an issue before working on anything to avoid multiple pushed for the same feature.
+- Create an issue before working on anything to avoid multiple pushes for the same feature.
 - Pull requests should be made to the `main` branch only.
 - Pull requests should follow standard conventions e.g `feat: added endpoint for user creation`, `fix: removed deprecated features`.
 - **Every** feature must have tests for it and those tests must pass together with existing ones.
